@@ -20,6 +20,7 @@
 """
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -44,6 +45,21 @@ def load_parts():
     return parts
 
 
+def _backslash_hits(obj, path=""):
+    """找出正文中会原样显示的 LaTeX 反斜杠（SPA 不加载 KaTeX）。"""
+    hits = []
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            hits.extend(_backslash_hits(v, f"{path}.{k}"))
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            hits.extend(_backslash_hits(v, f"{path}[{i}]"))
+    elif isinstance(obj, str):
+        for m in re.finditer(r"\\(.)", obj, re.S):
+            hits.append((path, m.group(0)))
+    return hits
+
+
 def validate(parts):
     errors = []
     try:
@@ -51,6 +67,8 @@ def validate(parts):
     except Exception as e:
         errors.append(f"points.json 非法: {e}")
         pts = []
+    for path, tok in _backslash_hits(pts, "points")[:20]:
+        errors.append(f"正文残留 LaTeX 转义 {tok!r} @ {path}（SPA 无 KaTeX，反斜杠会原样显示）")
     try:
         med = json.loads(parts["media"])
     except Exception as e:

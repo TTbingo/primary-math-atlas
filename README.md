@@ -53,6 +53,8 @@ dist/index.html         构建产物（不入库，走 gh-pages 分支）
 
 数据文件必须以**原始 JSON 文本**保存：精修版含 `<\/span>` 等非标准转义，反序列化再序列化会改变字节。
 
+公式在数据中已预渲染成 `<span class="math-inline">` 等 HTML，页面不加载 KaTeX；正文**不得残留 LaTeX 反斜杠**（如 `25\%` 会原样显示）。`python build.py --check` 已加入硬拦截。
+
 ## 备份与发布
 
 - `main` 分支：源码（`src/` 为唯一真相源，`dist/` 已忽略）
