@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小学数学知识图谱 · Showcase</title>
+<style>
+:root{
+  --bg:#0D1117; --panel:#151C26; --panel2:#1B2430; --line:#2A3542;
+  --ink:#F0F4F9; --muted:#93A4B8; --accent:#5EE0C0;
+  --d1:#6EA8FF; --d2:#FFB86B; --d3:#5EE0C0; --d4:#C39BFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{border-right:1px solid var(--line);padding:32px 24px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.logo{font-weight:800;font-size:18px;margin-bottom:6px}
+.logo span{color:var(--accent)}
+.logo-sub{font-size:12px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,monospace;margin-bottom:40px}
+aside nav{display:flex;flex-direction:column;gap:4px}
+aside nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:9px 12px;border-radius:8px}
+aside nav a:hover,aside nav a.on{background:var(--panel2);color:var(--accent)}
+aside .foot{margin-top:auto;font-size:11px;color:#63758A;font-family:ui-monospace,monospace}
+main{padding:0 48px 80px;max-width:1180px}
+.hero{padding:72px 0 48px}
+.eyebrow{font-family:ui-monospace,monospace;font-size:12px;color:var(--accent);letter-spacing:.08em;margin-bottom:20px}
+h1{font-size:50px;line-height:1.12;letter-spacing:-.02em;margin-bottom:22px;max-width:720px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:17px;color:var(--muted);max-width:600px;margin-bottom:32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:12px 22px;border-radius:8px;font-weight:700;text-decoration:none;font-size:14px}
+.btn-a{background:var(--accent);color:#08130F}
+.btn-b{border:1px solid var(--line);color:var(--ink)}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 48px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card.wide{grid-column:span 2}
+.card .k{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted);margin-bottom:12px}
+.card .v{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}
+.card .v.c1{color:var(--d1)}.card .v.c2{color:var(--d2)}.card .v.c3{color:var(--accent)}
+.card .d{font-size:13px;color:var(--muted);margin-top:6px}
+.shot{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:48px}
+.shot img{width:100%;border-radius:8px;display:block}
+.shot .cap{font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);padding:12px 4px 2px}
+section{margin-bottom:56px}
+h2{font-size:26px;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+.doms{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.dom{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;border-left:3px solid var(--c)}
+.dom .n{font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);margin-bottom:8px}
+.dom .t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.dom .t strong{font-size:17px}.dom .t em{font-style:normal;font-size:22px;font-weight:800;color:var(--c)}
+.dom p{font-size:13px;color:var(--muted)}
+.labs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.lab{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13px}
+.lab i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px}
+.get{background:linear-gradient(135deg,#132A25,#1B2430);border:1px solid var(--line);border-radius:16px;padding:40px;text-align:center}
+.get h2{color:var(--ink)}.get p{color:var(--muted);margin:10px 0 22px}
+@media(max-width:860px){
+  .layout{grid-template-columns:1fr}
+  aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+  aside nav{flex-direction:row;flex-wrap:wrap}
+  aside .foot,.logo-sub{display:none}
+  main{padding:0 20px 60px}
+  h1{font-size:32px}
+  .bento,.doms,.labs{grid-template-columns:1fr}
+  .card.wide{grid-column:span 1}
+  .get{padding:32px 20px}
+  .get h2{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="logo">数学<span>图谱</span></div>
+  <div class="logo-sub">primary-math-atlas / v30</div>
+  <nav>
+    <a class="on" href="#top">概览</a>
+    <a href="#domains">四大模块</a>
+    <a href="#labs">互动教具</a>
+    <a href="#get">打开应用</a>
+  </nav>
+  <div class="foot">94 PTS / 114 SVG / 30 LABS</div>
+</aside>
+<main id="top">
+  <div class="hero">
+    <div class="eyebrow">// PRIMARY MATH KNOWLEDGE ATLAS</div>
+    <h1>小学六年的数学，<em>一张图</em>串起来</h1>
+    <p class="lead">94 篇正文、114 张原图、30 套互动教具。按四大模块组织，点击任一节点追溯它的先修知识——从整除到分数，从图形到统计。</p>
+    <div class="cta">
+      <a class="btn btn-a" href="https://ttbingo.github.io/primary-math-atlas/" target="_blank">打开应用 ↗</a>
+      <a class="btn btn-b" href="#domains">浏览模块</a>
+    </div>
+  </div>
+
+  <div class="bento">
+    <div class="card"><div class="k">KNOWLEDGE POINTS</div><div class="v c1">94</div><div class="d">全量正文，非摘要</div></div>
+    <div class="card"><div class="k">ORIGINAL SVGS</div><div class="v c2">114</div><div class="d">教材配图还原</div></div>
+    <div class="card"><div class="k">INTERACTIVE LABS</div><div class="v c3">30</div><div class="d">可动手操作</div></div>
+    <div class="card wide"><div class="k">COVERAGE</div><div class="v">4 模块 · 全学段</div><div class="d">对应义务教育数学课程标准（2022 年版）</div></div>
+    <div class="card"><div class="k">MODE</div><div class="v">3</div><div class="d">图谱 / 列表 / 教具</div></div>
+  </div>
+
+  <div class="shot">
+    <img src="assets/spa-home.png" alt="应用真实界面">
+    <div class="cap">$ screenshot --app=primary-math-atlas --view=atlas · 真实产品界面</div>
+  </div>
+
+  <section id="domains">
+    <h2>四大模块</h2>
+    <p class="sub">按知识体系而非年级组织，跨学段纵向贯通</p>
+    <div class="doms">
+      <div class="dom" style="--c:var(--d1)"><div class="n">D1 / NUMBER &amp; ALGEBRA</div><div class="t"><strong>数与代数</strong><em>37</em></div><p>数的认识与运算、式与方程、比和比例、常见量。</p></div>
+      <div class="dom" style="--c:var(--d2)"><div class="n">D2 / SHAPE &amp; GEOMETRY</div><div class="t"><strong>图形与几何</strong><em>25</em></div><p>图形认识、测量、位置与变换。</p></div>
+      <div class="dom" style="--c:var(--d3)"><div class="n">D3 / STATISTICS</div><div class="t"><strong>统计与概率</strong><em>20</em></div><p>数据收集与图表、平均数、可能性。</p></div>
+      <div class="dom" style="--c:var(--d4)"><div class="n">D4 / MATH THINKING</div><div class="t"><strong>数学思考</strong><em>12</em></div><p>推理、找规律、计数原理、鸽巢问题。</p></div>
+    </div>
+  </section>
+
+  <section id="labs">
+    <h2>30 套互动教具</h2>
+    <p class="sub">每个教具绑定知识点，抽象概念变成可动手的实验</p>
+    <div class="labs">
+      <div class="lab"><i style="background:var(--d1)"></i>凑十法十格阵实验台</div>
+      <div class="lab"><i style="background:var(--d1)"></i>十进制数位计数器</div>
+      <div class="lab"><i style="background:var(--d1)"></i>有余数除法分糖果台</div>
+      <div class="lab"><i style="background:var(--d1)"></i>等值分数切片实验台</div>
+      <div class="lab"><i style="background:var(--d1)"></i>分数·小数·百分数互化三联台</div>
+      <div class="lab"><i style="background:var(--d1)"></i>质数筛法与公因数/公倍数台</div>
+      <div class="lab"><i style="background:var(--d1)"></i>平均数移多补少实验台</div>
+      <div class="lab"><i style="background:var(--d1)"></i>量角器与角的分类台</div>
+      <div class="lab"><i style="background:var(--d3)"></i>平面图形割补面积台</div>
+      <div class="lab"><i style="background:var(--d3)"></i>化圆为方面积推导台</div>
+      <div class="lab"><i style="background:var(--d3)"></i>立体体积逐层堆叠台</div>
+      <div class="lab"><i style="background:var(--d3)"></i>数对坐标与轴对称平移台</div>
+      <div class="lab"><i style="background:var(--d2)"></i>天平解方程实验台</div>
+      <div class="lab"><i style="background:var(--d2)"></i>鸡兔同笼一键抬脚台</div>
+      <div class="lab"><i style="background:var(--d2)"></i>相遇与追及行程动画台</div>
+      <div class="lab"><i style="background:var(--d2)"></i>和差·和倍·差倍线段图台</div>
+      <div class="lab"><i style="background:var(--d2)"></i>植树问题段数与棵数动态台</div>
+      <div class="lab"><i style="background:var(--d2)"></i>归一与归总方块守恒台</div>
+      <div class="lab"><i style="background:var(--d2)"></i>年龄差不变时间轴台</div>
+      <div class="lab"><i style="background:var(--d2)"></i>盈亏分物对比实验台</div>
+      <div class="lab"><i style="background:var(--d2)"></i>火车过桥与错车演示台</div>
+      <div class="lab"><i style="background:var(--d2)"></i>流水行舟速度叠加台</div>
+      <div class="lab"><i style="background:var(--d2)"></i>时钟环形跑道追及台</div>
+      <div class="lab"><i style="background:var(--d2)"></i>工程蓄水池与效率进度台</div>
+      <div class="lab"><i style="background:var(--d2)"></i>牛吃草动态草场分队台</div>
+      <div class="lab"><i style="background:var(--d2)"></i>盐水烧杯稀释混合台</div>
+      <div class="lab"><i style="background:var(--d2)"></i>进价·标价·折扣·利润阶梯台</div>
+      <div class="lab"><i style="background:var(--d2)"></i>时钟指针与24时计时法台</div>
+      <div class="lab"><i style="background:var(--d4)"></i>集合重叠与抽屉原理台</div>
+      <div class="lab"><i style="background:var(--d4)"></i>彩旗与星期循环周期定位台</div>
+    </div>
+  </section>
+
+  <div class="get" id="get">
+    <h2>打开就能用，无需安装</h2>
+    <p>单文件应用，断网双击也能完整浏览；手机上同样流畅。</p>
+    <a class="btn btn-a" href="https://ttbingo.github.io/primary-math-atlas/" target="_blank">立即打开应用</a>
+  </div>
+</main>
+</div>
+</body>
+</html>
