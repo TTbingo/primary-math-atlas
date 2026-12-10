@@ -36,4 +36,4 @@
 
 ## 工具说明
 
-design_lint.py 三件套（check / compare / ledger check）因缺 Python playwright 跳过；按 skill 指引改用 Chrome headless（桌面 1440×900）+ 375px iframe 精确模拟逐屏肉眼核对，已完整执行两轮。截图存 `design-demos/polish/round-1/` 与 `round-2/`。
+design_lint.py 三件套（check / compare / ledger check）因缺 Python playwright 跳过；按 skill 指引改用 Chrome headless（桌面 1440×900）+ 375px iframe 精确模拟逐屏肉眼核对，已完整执行两轮。最终定稿截图存 `design-demos/polish/round-2/`（中间轮次调试截图已清理）。
