@@ -1,6 +1,9 @@
 # CLAUDE.md — 小学数学知识点图谱
 
-纯静态站：`content/*.json` → `build.py`（Python 3 标准库，零第三方依赖）→ `dist/`。
+> **架构变更（2026-12-10）**：现已重构为单文件 SPA。`src/` 是唯一真相源 → `build.py` → `dist/index.html`（94 篇 / 114 图 / 30 教具，逐字节可复现）。
+> 下方「纯静态站 / content/ 九板块」等旧规则适用于归档的 `content/` `build_legacy.py`，**仅作追溯**，不再参与构建。新架构下改内容只改 `src/`，数据文件保持原始 JSON 文本（含 `<\/span>` 非标准转义，禁止反序列化再 dumps）。
+
+**旧体系说明（追溯）**：`content/*.json` → `build_legacy.py`（已归档）→ `dist/`。
 双发布：GitHub Pages（`ttbingo/primary-math-atlas`）与 workbuddy.host（appId `wbapp_kHGLrsiTw1074ukrOuud1h`，需 `?sharecode=`）。
 对外说明见 `README.md`；本文只写「下次改代码必须知道」的规则。
 

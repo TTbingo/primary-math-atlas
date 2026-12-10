@@ -1,75 +1,70 @@
-# 小学数学知识点图谱
+# 小学数学知识图谱 · 经典应用题专项精修版
 
-按**四大模块**（而不是年级）归纳的小学数学知识点静态站点，每个知识点对应《义务教育数学课程标准（2022 年版）》。
+单文件互动图谱：按**四大模块**组织的 94 篇小学数学知识点、114 张原图、30 套互动教具，对应《义务教育数学课程标准（2022 年版）》。
 
-- 线上地址（GitHub Pages）：<https://ttbingo.github.io/primary-math-atlas/>
-- 线上地址（workbuddy.host，需分享码）：<https://primary-math-atlas.app.workbuddy.host/?sharecode=BYT4SQX5HE>
-- 内容规模：4 模块 / 22 主题 / 90 知识点 / 117 个页面 / 102 张 SVG 配图
-- 纯静态，零依赖：断网双击 `dist/index.html` 也能完整浏览（KaTeX 已本地化）
+- 应用（GitHub Pages）：<https://ttbingo.github.io/primary-math-atlas/>
+- 项目展示页：<https://ttbingo.github.io/primary-math-atlas/showcase/>
+- 应用（WorkBuddy，需分享码）：<https://primary-math-atlas.app.workbuddy.host/?sharecode=BYT4SQX5HE>
+- 纯静态零依赖：断网双击 `dist/index.html` 即可完整浏览，无需服务器。
 
-## 四个模块
+## 规模
 
-| ID | 模块 | 主题数 | 知识点数 |
-|----|------|--------|----------|
-| m1 | 数与代数 | 10 | 58 |
-| m2 | 图形与几何 | 4 | 20 |
-| m3 | 统计与概率 | 4 | 6 |
-| m4 | 数学思考 | 4 | 6 |
+| 维度 | 数量 |
+|------|------|
+| 知识点 | 94 篇（全量正文） |
+| 原图 SVG | 114 张 |
+| 互动教具 | 30 套 |
+| 模块 | 4（数与代数 37 / 图形与几何 25 / 统计与概率 20 / 数学思考 12） |
 
-主题划分参照《小升初数学知识点汇编（四大模块）》，正文结合课标 2022、人教版教材与《小学学霸笔记·数学》撰写。
-每个知识点固定九大板块：说明 · 使用场景 · 注意点 · **为什么是这样** · 按场景的例题 · 常用推论 · 易错点 · 直观理解 · 关联知识点。
+主题划分参照《小升初数学知识点汇编（四大模块）》，正文结合课标 2022、人教版教材与《小学学霸笔记·数学》撰写。经典应用题专项为本次精修重点（新增火车过桥、流水行船、时钟追及、牛吃草等）。
 
-## 目录结构
+## 三种看法
 
-```
-content/
-  modules.json       模块/主题/知识点清单（唯一定义）
-  points/*.json      90 篇知识点正文
-  standards.json     课标原文条目
-  taxonomy.json      行为动词、核心素养、scope 字典
-  media/*.svg        配图
-assets/              CSS / JS / 本地化 KaTeX
-templates/           HTML 模板
-tools/               迁移、配图生成、部署等脚本
-build.py             单文件构建脚本（仅用 Python 标准库）
-dist/                构建产物（不入库，走 gh-pages 分支）
-```
+- **图谱视图**：节点按模块着色，可点选查看先修链与详情。
+- **列表视图**：按模块/主题分块，适合逐条精读。
+- **教具视图**：30 套互动教具按模块归组，边操作边理解。
 
-## 本地使用
+## 快速开始
 
 ```bash
-python build.py          # 生成 dist/
-python build.py --check  # 只做校验：死链、裸公式、禁用词、板块完整性
-MATH_NO_CLEAN=1 python build.py   # 原地覆盖，不删 dist（沙箱禁止整树删除时用）
-open dist/index.html     # 或直接双击
+python build.py          # 由 src/ 构建 dist/index.html
+python build.py --check  # 校验 94 篇 / 114 图完整性与 id 唯一性
 ```
 
-## 内容约定
+`dist/index.html` 是 2.66 MB 单文件成品，直接双击用浏览器打开即可。
 
-- `content/points/*.json` 的 `sections` 是**字典**（键为板块 id），不是数组。
-- `prerequisites` 存**知识点 id 数组**，必须是真正的先修知识，不能拿 `related[0]` 顶替。
-- `related` 每条为 `{id, note}`，**只从一个方向书写**：构建时由 `idx.incoming` 自动生成反向引用并渲染为「指向本知识点」分组。若两个方向都写，同一目标会在两个分组重复出现（`render_related` 已做去重兜底，但数据仍应单向书写）。
-- 配图放 `content/media/*.svg`，在知识点的 `media` 字段声明（alt/caption/宽高）；未被正文 slot 引用的图会自动插入「为什么是这样」之前。SVG 是 XML，文本中的 `<`、`>` 必须写成 `&lt;`、`&gt;`。
+## 目录结构（src/ 为唯一真相源）
+
+```
+src/
+  shell.head.html       <head> 起始 + <style>
+  styles.css            CSS（Design Tokens / 8pt 网格 / WCAG AA）
+  shell.body.html       </style> ... <script>
+  data/
+    points.json         94 篇知识点（原始 JSON 文本）
+    media-svgs.json     114 张 SVG（原始 JSON 文本）
+  app.js                渲染与交互逻辑（含 30 教具）
+  shell.foot.html       </script></body></html>
+build.py                单文件构建脚本（仅 Python 标准库）
+build_legacy.py         旧多页面构建脚本（归档追溯）
+content/ templates/ assets/ tools/   旧多页面体系（保留追溯，不再参与构建）
+dist/index.html         构建产物（不入库，走 gh-pages 分支）
+```
+
+数据文件必须以**原始 JSON 文本**保存：精修版含 `<\/span>` 等非标准转义，反序列化再序列化会改变字节。
 
 ## 备份与发布
 
-- `main` 分支：源码（本目录内容，`dist/` 已忽略）
-- `gh-pages` 分支：`dist/` 成品，GitHub Pages 从该分支根路径发布
+- `main` 分支：源码（`src/` 为唯一真相源，`dist/` 已忽略）
+- `gh-pages` 分支：`dist/` 成品 + `showcase/` 展示页，GitHub Pages 从该分支根路径发布
 
-更新 GitHub Pages：
+更新 GitHub Pages 应用首页：
 
 ```bash
 python build.py
-python tools/deploy_ghpages.py "site: 更新说明"   # 差异同步，避免整树删除被拦截
+git worktree add --detach /tmp/jma-primary-ghpages origin/gh-pages
+cp dist/index.html /tmp/jma-primary-ghpages/index.html
+cd /tmp/jma-primary-ghpages && git commit -am "site: 更新应用" && git push origin HEAD:gh-pages
 ```
 
-更新 workbuddy.host：发布目录固定为 `dist/`，appId `wbapp_kHGLrsiTw1074ukrOuud1h`，重新发布后链接不变（`domainPrefix=primary-math-atlas`，`entryHtml=index.html`）。
-
-线上冒烟检查（Playwright）：
-
-```bash
-python tools/verify_online.py                                          # GitHub Pages
-python tools/verify_online.py https://primary-math-atlas.app.workbuddy.host BYT4SQX5HE
-```
-
-> workbuddy.host 对每个请求做门禁，裸访问返回 403「链接不完整」；首次带 `?sharecode=` 后服务端下发 HttpOnly cookie，子资源自动放行，因此 `dist/` 不需要嵌入分享码。
+更新 WorkBuddy 主站：发布目录固定为 `dist/`，appId `wbapp_kHGLrsiTw1074ukrOuud1h`，重新发布后链接不变（`domainPrefix=primary-math-atlas`，`entryHtml=index.html`）。裸链接返回 403，须带 `?sharecode=BYT4SQX5HE`。
